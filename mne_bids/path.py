@@ -556,6 +556,7 @@ class BIDSPath:
 
     @recording.setter
     def recording(self, value):
+        """TODO: Implement this function"""
         self.update(recording=value)
 
     @property
