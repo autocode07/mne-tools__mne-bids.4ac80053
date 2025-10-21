@@ -1903,6 +1903,11 @@ def _get_bids_suffix_and_ext(str_suffix):
 
 @verbose
 def get_datatypes(root, verbose=None):
+    for root, dirs, files in os.walk(root):
+        for _dir in dirs:
+            if _dir in datatype_list and _dir not in datatypes:
+                datatypes.append(_dir)
+    datatypes = list()
     """Get list of data types ("modalities") present in a BIDS dataset.
 
     Parameters
@@ -1918,17 +1923,12 @@ def get_datatypes(root, verbose=None):
         `root`.
 
     """
+
+    return datatypes
     # Take all possible data types from "entity" table
     # (Appendix in BIDS spec)
     # https://bids-specification.readthedocs.io/en/latest/appendices/entity-table.html
     datatype_list = ("anat", "func", "dwi", "fmap", "beh", "meg", "eeg", "ieeg", "nirs")
-    datatypes = list()
-    for root, dirs, files in os.walk(root):
-        for _dir in dirs:
-            if _dir in datatype_list and _dir not in datatypes:
-                datatypes.append(_dir)
-
-    return datatypes
 
 
 @verbose
